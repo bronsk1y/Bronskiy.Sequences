@@ -9,11 +9,11 @@ assignees: bronsk1y
 
 ### Description
 
-A clear and concise description of the bug.
+<!-- A clear and concise description of the bug. -->
 
 ### Steps to Reproduce
 
-Provide a minimal code sample that reproduces the issue:
+<!-- Provide a minimal code sample that reproduces the issue: -->
 
 ```csharp
 // Your code here
@@ -21,11 +21,11 @@ Provide a minimal code sample that reproduces the issue:
 
 ### Expected Behavior
 
-A description of what you expected to happen.
+<!-- A description of what you expected to happen. -->
 
 ### Actual Behavior
 
-A description of what actually happened (include exception messages and stack traces, if any).
+<!-- A description of what actually happened (include exception messages and stack traces, if any). -->
 
 ### Environment
 
@@ -35,4 +35,4 @@ A description of what actually happened (include exception messages and stack tr
 
 ### Additional Context
 
-Any other information that may help (related issues, possible cause, suggested fix).
+<!-- Any other information that may help (related issues, possible cause, suggested fix). -->
