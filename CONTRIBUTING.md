@@ -17,13 +17,16 @@ By contributing to Bronskiy.Sequences, you state that your contribution meets th
 | Build, CI and project configuration improvements | Changes that break supported build environments |
 | Public API additions that follow the existing design | Breaking changes without prior discussion |
 
+## Code of Conduct
+
+
 ## How to report a bug
 
-To report a bug, [please open an issue](https://github.com/bronsk1y/Bronskiy.Sequences/issues/new?template=bug_report.md)
+To report a bug, [please open an issue](https://github.com/bronsk1y/Bronskiy.Sequences/issues/new?template=bug_report.md) using the bug report template and fill in all the fields.
 
 ## How to suggest a feature
 
-To suggest a feature, please open an issue
+To request a feature, please [open an issue](https://github.com/bronsk1y/Bronskiy.Sequences/issues/new?template=feature_request.md) using the feature request template and fill in all the fields.
 
 ## Pull Requests
 
@@ -33,6 +36,3 @@ To open a pull request, follow the steps below:
 2. Ensure your code meets the technical requirements of the package (targeting **.NET 8.0 or higher**) and follows the structure of the existing codebase (including the XML documentation).
 3. Before opening a pull request, make sure to test your additions using unit tests.
 4. Submit your pull request against `master` and describe the changes that were made.
-
-## Code of Conduct
-   
