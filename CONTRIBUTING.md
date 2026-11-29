@@ -2,6 +2,10 @@
 
 Thanks for choosing Bronskiy.Sequences! There are many ways to contribute, the main ones being submitting bug reports and feature requests or writing code.
 
+## Code of Conduct
+
+By participating in this project, you agree to abide by the [Code of Conduct](https://github.com/bronsk1y/Bronskiy.Sequences/blob/master/CODE_OF_CONDUCT.md). Please read it before opening an issue, submitting a pull request or taking part in any discussion.
+
 ## Scope of Contributions
 
 By contributing to Bronskiy.Sequences, you state that your contribution meets the requirements of the scope below:
@@ -16,10 +20,6 @@ By contributing to Bronskiy.Sequences, you state that your contribution meets th
 | README, usage examples and documentation clarifications | Documentation unrelated to the library |
 | Build, CI and project configuration improvements | Changes that break supported build environments |
 | Public API additions that follow the existing design | Breaking changes without prior discussion |
-
-## Code of Conduct
-
-By participating in this project, you agree to abide by the [Code of Conduct](https://github.com/bronsk1y/Bronskiy.Sequences/blob/master/CODE_OF_CONDUCT.md). Please read it before opening an issue, submitting a pull request or taking part in any discussion.
 
 ## How to report a bug
 
