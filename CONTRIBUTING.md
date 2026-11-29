@@ -19,39 +19,11 @@ By contributing to Bronskiy.Sequences, you state that your contribution meets th
 
 ## How to report a bug
 
-To report a bug, please use the template below:
+To report a bug, [please open an issue](https://github.com/bronsk1y/Bronskiy.Sequences/issues/new?template=bug_report.md)
 
-````markdown
-### Description
+## How to suggest a feature
 
-A clear and concise description of the bug.
-
-### Steps to Reproduce
-
-Provide a minimal code sample that reproduces the issue:
-
-```csharp
-// Your code here
-```
-
-### Expected Behavior
-
-A description of what you expected to happen.
-
-### Actual Behavior
-
-A description of what actually happened (include exception messages and stack traces, if any).
-
-### Environment
-
-- Bronskiy.Sequences version:
-- .NET version:
-- Operating system:
-
-### Additional Context
-
-Any other information that may help (related issues, possible cause, suggested fix).
-````
+To suggest a feature, please open an issue
 
 ## Pull Requests
 
