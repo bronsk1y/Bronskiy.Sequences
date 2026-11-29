@@ -218,16 +218,4 @@ namespace Bronskiy.Sequences
         }
         #endregion
     }
-
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            var sequence = Sequence<int>.Generate(0, 1, 0, x => x);
-            foreach (var item in sequence)
-            {
-                Console.WriteLine(item);
-            }
-        }
-    }
 }
