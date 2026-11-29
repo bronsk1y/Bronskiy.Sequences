@@ -42,3 +42,5 @@ The main type is:
 ## Feedback & Contributing
 
 You can report a bug or contribute at [the GitHub repository](https://github.com/bronsk1y/Bronskiy.Sequences).
+
+
