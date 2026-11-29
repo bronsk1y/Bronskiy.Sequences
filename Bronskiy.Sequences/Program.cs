@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using Bronskiy.Sequences.Core;
 
 namespace Bronskiy.Sequences
 {
@@ -24,7 +22,7 @@ namespace Bronskiy.Sequences
             ArgumentOutOfRangeException.ThrowIfNegative(count);
             ArgumentNullException.ThrowIfNull(func);
 
-            var result = Methods<T>.Enumerate(count, func);
+            var result = Enumerate(count, func);
             return result;
         }
 
@@ -41,46 +39,53 @@ namespace Bronskiy.Sequences
             ArgumentOutOfRangeException.ThrowIfNegative(count);
             ArgumentNullException.ThrowIfNull(func);
 
-            var result = Methods<T>.Enumerate(count, func);
+            var result = Enumerate(count, func);
             return result;
         }
 
         /// <summary>
         /// Generates a sequence by computing values for indices in the specified range.
         /// </summary>
-        /// <param name="range">The range of indices to generate values for. The start is inclusive and the end is exclusive. If the start is less than the end, the indices increase by one; if the start is greater than the end, they decrease by one. Endpoints are treated as absolute zero-based indices; indices counted from the end (<c>^n</c>) are not supported.</param>
+        /// <param name="range">The range of indices to generate values for. The start is inclusive and the end is exclusive. Endpoints are treated as absolute zero-based indices; from-end indices are not resolved relative to a collection length.</param>
         /// <param name="func">The function that creates a value from an index.</param>
-        /// <returns>A lazily evaluated sequence; it is empty if the range's start value is equal to its end value.</returns>
-        /// <exception cref="ArgumentException">An endpoint of <paramref name="range"/> is counted from the end.</exception>
+        /// <returns>A lazily evaluated sequence; it is empty if the range's start value is greater than or equal to its end value.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="func"/> is <see langword="null"/>.</exception>
         public static IEnumerable<T> Generate(Range range, Func<int, T> func)
         {
-            Validators.ThrowIfRangeFromEnd(range);
+            int start = range.Start.Value;
+            int end = range.End.Value;
+
+            ArgumentOutOfRangeException.ThrowIfNegative(start);
+            ArgumentOutOfRangeException.ThrowIfNegative(end);
             ArgumentNullException.ThrowIfNull(func);
 
-            var result = Methods<T>.Enumerate(range, func);
+            var result = Enumerate(range, func);
             return result;
         }
 
         /// <summary>
         /// Generates a sequence by computing values for indices in the specified range using the given step.
         /// </summary>
-        /// <param name="range">The range of indices to generate values for. The start is inclusive and the end is exclusive; endpoints are treated as absolute zero-based indices, and indices counted from the end (<c>^n</c>) are not supported.</param>
+        /// <param name="range">The range of indices to generate values for. The start is inclusive and the end is exclusive; endpoints are treated as absolute zero-based indices.</param>
         /// <param name="step">The increment between indices. A positive step generates increasing indices; a negative step generates decreasing indices.</param>
         /// <param name="func">The function that creates a value from an index.</param>
         /// <returns>A lazily evaluated sequence; it is empty if the step moves away from the range's end.</returns>
-        /// <exception cref="ArgumentException">An endpoint of <paramref name="range"/> is counted from the end.</exception>
-        /// <exception cref="ArgumentOutOfRangeException"><paramref name="step"/> is zero.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">An endpoint of <paramref name="range"/> is less than zero, or <paramref name="step"/> is zero.</exception>
         /// <exception cref="ArgumentNullException"><paramref name="func"/> is <see langword="null"/>.</exception>
         public static IEnumerable<T> Generate(Range range, int step, Func<int, T> func)
         {
-            Validators.ThrowIfRangeFromEnd(range);
+            int start = range.Start.Value;
+            int end = range.End.Value;
+
+            ArgumentOutOfRangeException.ThrowIfNegative(start);
+            ArgumentOutOfRangeException.ThrowIfNegative(end);
             ArgumentOutOfRangeException.ThrowIfZero(step);
             ArgumentNullException.ThrowIfNull(func);
 
-            var result = Methods<T>.Enumerate(range, step, func);
+            var result = Enumerate(range, step, func);
             return result;
         }
+
 
         /// <summary>
         /// Generates a sequence of <paramref name="count"/> elements by computing values for sequential indices starting from <paramref name="start"/>.
@@ -88,17 +93,15 @@ namespace Bronskiy.Sequences
         /// <param name="start">The value of the first integer index in the sequence.</param>
         /// <param name="count">The number of sequential values to generate.</param>
         /// <param name="func">The function that creates a value from an index.</param>
-        /// <returns>A lazily evaluated sequence containing <paramref name="count"/> elements; it is empty if <paramref name="count"/> is zero.</returns>
-        /// <exception cref="ArgumentOutOfRangeException"><paramref name="start"/> or <paramref name="count"/> is less than zero, or the last index exceeds <see cref="int.MaxValue"/>.</exception>
+        /// <returns>A lazily evaluated sequence; it is empty if <paramref name="count"/> is less than or equal to zero.</returns>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="start"/> is less than zero.</exception>
         /// <exception cref="ArgumentNullException"><paramref name="func"/> is <see langword="null"/>.</exception>
         public static IEnumerable<T> Generate(int start, int count, Func<int, T> func)
         {
             ArgumentOutOfRangeException.ThrowIfNegative(start);
-            ArgumentOutOfRangeException.ThrowIfNegative(count);
             ArgumentNullException.ThrowIfNull(func);
-            Validators.ThrowIfIndicesOverflow(start, count, 1);
 
-            var result = Methods<T>.Enumerate(start, count, func);
+            var result = Enumerate(start, count, func);
             return result;
         }
 
@@ -109,18 +112,16 @@ namespace Bronskiy.Sequences
         /// <param name="count">The number of values to generate.</param>
         /// <param name="step">The increment between indices; may be positive or negative, but not zero.</param>
         /// <param name="func">The function that creates a value from an index.</param>
-        /// <returns>A lazily evaluated sequence containing <paramref name="count"/> elements; it is empty if <paramref name="count"/> is zero.</returns>
-        /// <exception cref="ArgumentOutOfRangeException"><paramref name="start"/> or <paramref name="count"/> is less than zero, <paramref name="step"/> is zero, or the last index is outside the range of <see cref="int"/>.</exception>
+        /// <returns>A lazily evaluated sequence; it is empty if <paramref name="count"/> is less than or equal to zero.</returns>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="start"/> is less than zero, or <paramref name="step"/> is zero.</exception>
         /// <exception cref="ArgumentNullException"><paramref name="func"/> is <see langword="null"/>.</exception>
         public static IEnumerable<T> Generate(int start, int count, int step, Func<int, T> func)
         {
             ArgumentOutOfRangeException.ThrowIfNegative(start);
-            ArgumentOutOfRangeException.ThrowIfNegative(count);
             ArgumentOutOfRangeException.ThrowIfZero(step);
             ArgumentNullException.ThrowIfNull(func);
-            Validators.ThrowIfIndicesOverflow(start, count, step);
 
-            var result = Methods<T>.Enumerate(start, count, step, func);
+            var result = Enumerate(start, count, step, func);
             return result;
         }
 
@@ -135,28 +136,99 @@ namespace Bronskiy.Sequences
         {
             ArgumentOutOfRangeException.ThrowIfNegative(count);
 
-            var result = Methods<T>.Enumerate(count, value);
-            return result;
-        }
-
-        /// <summary>
-        /// Generates a sequence of the specified length in which each element is computed from the preceding one.
-        /// </summary>
-        /// <param name="count">The number of elements in the sequence.</param>
-        /// <param name="seed">The first element of the sequence.</param>
-        /// <param name="next">The function that computes an element from the preceding element.</param>
-        /// <returns>A lazily evaluated sequence containing <paramref name="count"/> elements; <paramref name="next"/> is invoked at most <c>count - 1</c> times.</returns>
-        /// <exception cref="ArgumentOutOfRangeException"><paramref name="count"/> is less than zero.</exception>
-        /// <exception cref="ArgumentNullException"><paramref name="next"/> is <see langword="null"/>.</exception>
-        public static IEnumerable<T> Iterate(int count, T seed, Func<T, T> next)
-        {
-            ArgumentOutOfRangeException.ThrowIfNegative(count);
-            ArgumentNullException.ThrowIfNull(next);
-
-            var result = Methods<T>.EnumerateIterate(count, seed, next);
+            var result = Enumerate(count, value);
             return result;
         }
         #endregion
+
+        #region Private methods
+        private static IEnumerable<T> Enumerate(int count, T value)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                yield return value;
+            }
+        }
+
+        private static IEnumerable<T> Enumerate(int count, Func<T> func)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                yield return func();
+            }
+        }
+     
+        private static IEnumerable<T> Enumerate(int count, Func<int, T> func)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                yield return func(i);
+            }
+        }
+
+        private static IEnumerable<T> Enumerate(Range range, Func<int, T> func)
+        {
+            int start = range.Start.Value;
+            int end = range.End.Value;
+            if (start < end)
+            {
+                for (int i = start; i < end; i++)
+                    yield return func(i);
+            }
+            else
+            {
+                for (int i = start; i > end; i--)
+                    yield return func(i);
+            }
+        }
+
+        private static IEnumerable<T> Enumerate(Range range, int step, Func<int, T> func)
+        {
+            long start = range.Start.Value;
+            long end = range.End.Value;
+
+            if (step > 0)
+            {
+                for (long i = start; i < end; i += step)              
+                    yield return func((int)i);
+               
+            }
+            else
+            {
+                for (long i = start; i > end; i += step)                
+                    yield return func((int)i);              
+            }
+        }
+
+        private static IEnumerable<T> Enumerate(int start, int count, Func<int, T> func)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                yield return func(i + start);
+            }
+        }
+
+        private static IEnumerable<T> Enumerate(int start, int count, int step, Func<int, T> func)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                long value = (long)i * step + start;
+                yield return func((int)value);
+            }
+        }
+        #endregion
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            var sequence = Sequence<int>.Generate(0, 1, 0, x => x);
+            foreach (var item in sequence)
+            {
+                Console.WriteLine(item);
+            }
+        }
     }
 
     class Program
