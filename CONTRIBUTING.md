@@ -19,6 +19,7 @@ By contributing to Bronskiy.Sequences, you state that your contribution meets th
 
 ## Code of Conduct
 
+By participating in this project, you agree to abide by the [Code of Conduct](https://github.com/bronsk1y/Bronskiy.Sequences/blob/master/CODE_OF_CONDUCT.md). Please read it before opening an issue, submitting a pull request or taking part in any discussion.
 
 ## How to report a bug
 
