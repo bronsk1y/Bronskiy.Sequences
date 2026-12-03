@@ -360,8 +360,8 @@ MigrationBackup/
 .ionide/
 
 # Project logo
-.png
-.jpg
+# .png
+# .jpg
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
