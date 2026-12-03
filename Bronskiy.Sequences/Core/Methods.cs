@@ -104,5 +104,22 @@ namespace Bronskiy.Sequences.Core
                 yield return current;
             }
         }
+
+        internal static IEnumerable<T> EnumerateIterate(T seed, Func<bool> condition, Func<T, T> func)
+        {
+            T current = seed;
+            bool shouldContinue = condition();
+
+            while (shouldContinue)
+            {
+                yield return current;
+
+                shouldContinue = condition();
+                if (shouldContinue)
+                {
+                    current = func(current);
+                }
+            }
+        }
     }
 }

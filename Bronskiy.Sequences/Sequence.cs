@@ -156,18 +156,27 @@ namespace Bronskiy.Sequences
             var result = Methods<T>.EnumerateIterate(count, seed, next);
             return result;
         }
-        #endregion
-    }
 
-    class Program
-    {
-        static void Main(string[] args)
+        /// <summary>
+        /// Generates a sequence starting with <paramref name="seed"/> and continues while
+        /// <paramref name="condition"/> returns <see langword="true"/>.
+        /// </summary>
+        /// <param name="seed">The first element of the sequence.</param>
+        /// <param name="condition">
+        /// A function that determines whether the current element is included in the sequence.
+        /// It is evaluated for each element; when it returns <see langword="false"/>, enumeration ends.
+        /// </param>
+        /// <param name="func">The function that computes the next element from the current element.</param>
+        /// <returns>A lazily evaluated sequence containing elements while <paramref name="condition"/> returns <see langword="true"/>.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="condition"/> or <paramref name="func"/> is <see langword="null"/>.</exception>
+        public static IEnumerable<T> Iterate(T seed, Func<bool> condition, Func<T, T> func)
         {
-            var sequence = Sequence<int>.Generate(0, 1, 0, x => x);
-            foreach (var item in sequence)
-            {
-                Console.WriteLine(item);
-            }
+            ArgumentNullException.ThrowIfNull(func);
+            ArgumentNullException.ThrowIfNull(condition);
+
+            var result = Methods<T>.EnumerateIterate(seed, condition, func);
+            return result;
         }
+        #endregion
     }
 }
