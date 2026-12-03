@@ -169,7 +169,7 @@ namespace Bronskiy.Sequences
         /// <param name="func">The function that computes the next element from the current element.</param>
         /// <returns>A lazily evaluated sequence containing elements while <paramref name="condition"/> returns <see langword="true"/>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="condition"/> or <paramref name="func"/> is <see langword="null"/>.</exception>
-        public static IEnumerable<T> Iterate(T seed, Func<bool> condition, Func<T, T> func)
+        public static IEnumerable<T> Iterate(T seed, Func<T, bool> condition, Func<T, T> func)
         {
             ArgumentNullException.ThrowIfNull(func);
             ArgumentNullException.ThrowIfNull(condition);
