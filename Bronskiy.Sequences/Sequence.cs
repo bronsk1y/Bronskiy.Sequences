@@ -158,6 +158,30 @@ namespace Bronskiy.Sequences
         }
 
         /// <summary>
+        /// Generates a sequence of the specified length in which each element is computed from the preceding one and its index.
+        /// </summary>
+        /// <param name="count">The number of elements in the sequence.</param>
+        /// <param name="seed">The first element of the sequence.</param>
+        /// <param name="next">
+        /// The function that computes an element from the preceding element and its zero-based index.
+        /// </param>
+        /// <returns>
+        /// A lazily evaluated sequence containing <paramref name="count"/> elements;
+        /// <paramref name="next"/> is invoked at most <c>count - 1</c> times.
+        /// </returns>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="count"/> is less than zero.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="next"/> is <see langword="null"/>.</exception>
+        public static IEnumerable<T> Iterate(int count, T seed, Func<int, T, T> next)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegative(count);
+            ArgumentNullException.ThrowIfNull(next);
+
+            var result = Methods<T>.EnumerateIterate(count, seed, next);
+            return result;
+        }
+
+
+        /// <summary>
         /// Generates a sequence starting with <paramref name="seed"/> and continues while
         /// <paramref name="condition"/> returns <see langword="true"/>.
         /// </summary>

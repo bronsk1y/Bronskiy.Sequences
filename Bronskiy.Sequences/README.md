@@ -6,39 +6,69 @@ This library provides a generator that generates lazily evaluated sequences from
 
 - Generate values with or without passing an index to the factory function.
 - Generate values for a specified count, starting index, or `Range`.
-- Generate values where each element is computed from the preceding one.
+- Repeat a value a specified number of times.
+- Generate values by iterating from a seed with or without an index.
+- Generate values while a condition remains true.
 
 ## How to Use
 
-Generate values from their zero-based index:
+### Generate values from indices
+
+Generate values for indices in a range:
 
 ```csharp
-IEnumerable<int> squares = Sequence<int>.Generate(5, index => index * index);
+IEnumerable<int> squares = Sequence<int>.Generate(new Range(0, 5), index => index * index);
+// 0, 1, 4, 9, 16
 ```
 
-Generate values without an index:
+### Generate values without indices
 
 ```csharp
 IEnumerable<Guid> ids = Sequence<Guid>.Generate(3, Guid.NewGuid);
+// 3 generated GUIDs
 ```
 
-Generate values from a starting index with a step:
+### Generate a specified number of values from a starting index
+
+Generate values with a positive or negative step:
 
 ```csharp
 IEnumerable<int> oddNumbers = Sequence<int>.Generate(1, 5, 2, index => index);
+// 1, 3, 5, 7, 9
 ```
 
-Generate values over a range with a negative step:
+### Repeat a value
 
 ```csharp
-IEnumerable<int> descending = Sequence<int>.Generate(new Range(5, 0), -1, index => index);
+IEnumerable<string> values = Sequence<string>.Repeat(3, "Hello");
+// "Hello" repeated 3 times
 ```
 
-Generate values where each element is computed from the preceding one, starting from a seed:
+### Iterate from a seed
+
+Generate a fixed number of values where each element is computed from the preceding one:
 
 ```csharp
-IEnumerable<int> powersOfTwo = Sequence<int>.Iterate(5, 1, value => value * 2); // 1, 2, 4, 8, 16
-IEnumerable<string> words = Sequence<string>.Iterate(3, "a", value => value + "a"); // a, aa, aaa
+IEnumerable<int> powersOfTwo = Sequence<int>.Iterate(5, 1, value => value * 2);
+// 1, 2, 4, 8, 16
+```
+
+### Iterate from a seed with an index
+
+Generate values using both the preceding value and its index:
+
+```csharp
+IEnumerable<int> sequence = Sequence<int>.Iterate(5, 1, (index, value) => value + index);
+// 1, 2, 4, 7, 11
+```
+
+### Iterate while a condition is true
+
+Continue generating values until the condition becomes false:
+
+```csharp
+IEnumerable<int> sequence = Sequence<int>.Iterate(2, value => value <= 11, value => value + 3);
+// 2, 5, 8, 11
 ```
 
 ## Main Types
