@@ -17,14 +17,14 @@ This library provides a generator that generates lazily evaluated sequences from
 Generate values for indices in a range:
 
 ```csharp
-IEnumerable<int> squares = Sequence<int>.Generate(new Range(0, 5), index => index * index);
+IEnumerable<int> squares = Sequence.Generate(new Range(0, 5), index => index * index);
 // 0, 1, 4, 9, 16
 ```
 
 ### Generate values without indices
 
 ```csharp
-IEnumerable<Guid> ids = Sequence<Guid>.Generate(3, Guid.NewGuid);
+IEnumerable<Guid> ids = Sequence.Generate(3, Guid.NewGuid);
 // 3 generated GUIDs
 ```
 
@@ -33,14 +33,14 @@ IEnumerable<Guid> ids = Sequence<Guid>.Generate(3, Guid.NewGuid);
 Generate values with a positive or negative step:
 
 ```csharp
-IEnumerable<int> oddNumbers = Sequence<int>.Generate(1, 5, 2, index => index);
+IEnumerable<int> oddNumbers = Sequence.Generate(1, 5, 2, index => index);
 // 1, 3, 5, 7, 9
 ```
 
 ### Repeat a value
 
 ```csharp
-IEnumerable<string> values = Sequence<string>.Repeat(3, "Hello");
+IEnumerable<string> values = Sequence.Repeat(3, "Hello");
 // "Hello" repeated 3 times
 ```
 
@@ -49,7 +49,7 @@ IEnumerable<string> values = Sequence<string>.Repeat(3, "Hello");
 Generate a fixed number of values where each element is computed from the preceding one:
 
 ```csharp
-IEnumerable<int> powersOfTwo = Sequence<int>.Iterate(5, 1, value => value * 2);
+IEnumerable<int> powersOfTwo = Sequence.Iterate(5, 1, value => value * 2);
 // 1, 2, 4, 8, 16
 ```
 
@@ -58,7 +58,7 @@ IEnumerable<int> powersOfTwo = Sequence<int>.Iterate(5, 1, value => value * 2);
 Generate values using both the preceding value and its index:
 
 ```csharp
-IEnumerable<int> sequence = Sequence<int>.Iterate(5, 1, (index, value) => value + index);
+IEnumerable<int> sequence = Sequence.Iterate(5, 1, (index, value) => value + index);
 // 1, 2, 4, 7, 11
 ```
 
@@ -67,15 +67,16 @@ IEnumerable<int> sequence = Sequence<int>.Iterate(5, 1, (index, value) => value 
 Continue generating values until the condition becomes false:
 
 ```csharp
-IEnumerable<int> sequence = Sequence<int>.Iterate(2, value => value <= 11, value => value + 3);
+IEnumerable<int> sequence = Sequence.Iterate(2, value => value <= 11, value => value + 3);
 // 2, 5, 8, 11
 ```
 
 ## Main Types
 
-The main type is:
+The main types are:
 
-- **`Sequence<T>`**
+- **`Sequence`**
+- `Sequence<T>`
 
 ## Feedback & Contributing
 
